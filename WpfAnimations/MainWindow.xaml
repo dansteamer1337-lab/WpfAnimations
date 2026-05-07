@@ -1,0 +1,137 @@
+﻿<Window x:Class="WpfAnimations.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WPF Анимации - Все задания" Height="700" Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="AnimatedBrush" Color="LightGreen"/>
+    </Window.Resources>
+
+    <Grid>
+        <TabControl>
+            <!-- Задание 1: DoubleAnimation, ColorAnimation -->
+            <TabItem Header="Задание 1">
+                <StackPanel Margin="20">
+                    <TextBlock Text="DoubleAnimation - Изменение ширины кнопки" 
+                               FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <Button x:Name="AnimatedButton" Content="Нажми меня!" 
+                            Width="150" Height="50" 
+                            Background="LightBlue" FontSize="14"
+                            Click="AnimatedButton_Click"/>
+
+                    <TextBlock Text="ColorAnimation - Изменение цвета фона" 
+                               FontSize="16" FontWeight="Bold" Margin="0,20,0,10"/>
+
+                    <Border x:Name="ColorBorder" Width="200" Height="100" 
+                            Background="{StaticResource AnimatedBrush}" Margin="0,0,0,10"/>
+
+                    <Button Content="Анимировать цвет" Click="AnimateColor_Click" Width="150"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Задание 2: Storyboard -->
+            <TabItem Header="Задание 2">
+                <StackPanel>
+                    <Canvas x:Name="AnimationCanvas" Background="LightGray" 
+                            Width="800" Height="500">
+                        <Rectangle x:Name="MovingRectangle" Width="80" Height="60" 
+                                   Fill="Red" RadiusX="10" RadiusY="10"/>
+                    </Canvas>
+                    <Button Content="Запустить анимацию" Click="StartStoryboardAnimation" 
+                            Margin="10" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Задание 3: Триггерная анимация -->
+            <TabItem Header="Задание 3">
+                <StackPanel Margin="20">
+                    <TextBlock Text="Кнопка с анимацией при наведении" 
+                               FontSize="14" FontWeight="Bold"/>
+                    <Button x:Name="TriggerButton" Content="Наведи курсор!" 
+                            Style="{StaticResource HoverButtonStyle}"
+                            Width="200" Height="50" Margin="0,10"/>
+
+                    <TextBlock Text="Текстовое поле - изменение цвета при вводе" 
+                               FontSize="14" FontWeight="Bold" Margin="0,20,0,10"/>
+                    <TextBox x:Name="AnimatedTextBox" 
+                             Style="{StaticResource AnimatedTextBoxStyle}"
+                             Width="300" Height="30" Margin="0,10"/>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Задание 4: Программное управление -->
+            <TabItem Header="Задание 4">
+                <StackPanel>
+                    <Canvas x:Name="ProgrammaticCanvas" Background="LightYellow" 
+                            Width="800" Height="400">
+                        <Ellipse x:Name="MovingEllipse" Width="50" Height="50" 
+                                 Fill="Orange" Stroke="DarkOrange" StrokeThickness="2"/>
+                    </Canvas>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                        <Button Content="Старт" Click="StartEllipseAnimation" Width="80" Margin="5"/>
+                        <Button Content="Пауза" Click="PauseEllipseAnimation" Width="80" Margin="5"/>
+                        <Button Content="Возобновить" Click="ResumeEllipseAnimation" Width="80" Margin="5"/>
+                        <Button Content="Стоп" Click="StopEllipseAnimation" Width="80" Margin="5"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Задание 5: KeyFrames -->
+            <TabItem Header="Задание 5">
+                <StackPanel>
+                    <Canvas x:Name="KeyFrameCanvas" Background="LightGreen" 
+                            Width="800" Height="400">
+                        <Ellipse x:Name="MovingEllipseKeyFrame" Width="40" Height="40" 
+                                 Fill="Purple" Stroke="DarkViolet" StrokeThickness="2"/>
+
+                        <Rectangle x:Name="FadingRectangle" Width="100" Height="100" 
+                                   Fill="Blue" RadiusX="15" RadiusY="15"
+                                   Canvas.Left="650" Canvas.Top="250"/>
+                    </Canvas>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                        <Button Content="Запустить движение" Click="StartKeyFrameAnimation" 
+                                Width="120" Margin="5"/>
+                        <Button Content="Запустить появление" Click="StartFadeAnimation" 
+                                Width="120" Margin="5"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Задание 6: Сложные эффекты -->
+            <TabItem Header="Задание 6">
+                <StackPanel Margin="20">
+                    <TextBlock Text="Выпадающее меню" FontSize="16" 
+                               FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <Button x:Name="MenuButton" Content="Открыть меню" Width="150" 
+                            Height="40" Background="LightCoral" Click="MenuButton_Click"/>
+
+                    <Border x:Name="DropDownMenu" Background="LightYellow" 
+                            BorderBrush="Gray" BorderThickness="1"
+                            Width="150" Height="0" Margin="0,5,0,0"
+                            CornerRadius="5">
+                        <StackPanel Margin="5">
+                            <Button Content="Пункт 1" Style="{StaticResource MenuItemStyle}"/>
+                            <Button Content="Пункт 2" Style="{StaticResource MenuItemStyle}"/>
+                            <Button Content="Пункт 3" Style="{StaticResource MenuItemStyle}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Элементы с масштабированием" 
+                               FontSize="16" FontWeight="Bold" Margin="0,30,0,10"/>
+
+                    <WrapPanel>
+                        <Rectangle Width="120" Height="80" Fill="LightBlue" 
+                                   Style="{StaticResource ScaleItemStyle}" Margin="10"/>
+                        <Rectangle Width="120" Height="80" Fill="LightGreen" 
+                                   Style="{StaticResource ScaleItemStyle}" Margin="10"/>
+                        <Rectangle Width="120" Height="80" Fill="LightCoral" 
+                                   Style="{StaticResource ScaleItemStyle}" Margin="10"/>
+                    </WrapPanel>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
